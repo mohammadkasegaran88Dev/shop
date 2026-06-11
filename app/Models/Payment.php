@@ -10,6 +10,7 @@ class Payment extends Model
 
     protected $fillable = [
         'order_id',
+        'order_id',
         'user_id',
         'gateway',
         'status',
