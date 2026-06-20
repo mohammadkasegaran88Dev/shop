@@ -30,15 +30,7 @@ Route::get('payment/callback', [PaymentController::class, 'callback'])
     ->name('payment.callback');
 
 
-Route::prefix('cart')->group(function () {
-    Route::get('/', [CartController::class, 'show']);
-    Route::post('/items', [CartController::class, 'addItem']);
-    Route::patch('/items/{item}', [CartController::class, 'updateItem']);
-    Route::delete('/items/{item}', [CartController::class, 'removeItem']);
-    Route::delete('/', [CartController::class, 'clear']);
 
-
-});
 
 // Auth
 Route::middleware('auth:sanctum')->group(function () {
@@ -71,6 +63,17 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('orders/{order}/pay', [PaymentController::class, 'pay'])
         ->name('payment.pay');
+
+
+    Route::prefix('cart')->group(function () {
+        Route::get('/', [CartController::class, 'show']);
+        Route::post('/items', [CartController::class, 'addItem']);
+        Route::patch('/items/{item}', [CartController::class, 'updateItem']);
+        Route::delete('/items/{item}', [CartController::class, 'removeItem']);
+        Route::delete('/', [CartController::class, 'clear']);
+
+
+    });
 
     // Admin only
     Route::middleware('role:admin')->group(function () {

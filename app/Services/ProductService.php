@@ -24,7 +24,8 @@ class ProductService
 
     public function search(ProductFilterRequest $request)
     {
-        return $this->repo->search($request);
+        // return $this->repo->search($request);
+        return $this->repo->search($request->all());
     }
 
     public function store(array $data): Product

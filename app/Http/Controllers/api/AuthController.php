@@ -62,7 +62,7 @@ class AuthController extends BaseApiController
             $token = $user->createToken(
                 $request->userAgent() ?? 'nextjs-web'
             )->plainTextToken;
-            $cartService->mergeOnLogin($request->session()->getId(), $user->id);
+            // $cartService->mergeOnLogin($request->session()->getId(), $user->id);
 
             return response()->json([
                 'message' => 'Login successful.',

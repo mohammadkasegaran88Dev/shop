@@ -28,7 +28,7 @@ class ProductRepository
         $key = CacheKeys::productIndex($filters);
 
         return $this->cache->remember($key, 300, function () use ($filters) {
-            $query = Product::query()->with(['category', 'media']);
+            $query = Product::query()->with(['category', 'images']);
 
             if (!empty($filters['q'])) {
                 $query->where('name', 'like', "%{$filters['q']}%");
@@ -53,7 +53,7 @@ class ProductRepository
     public function getFeatured(): \Illuminate\Database\Eloquent\Collection
     {
         return $this->cache->remember(CacheKeys::PRODUCTS_FEATURED, 1800, function () {
-            return Product::where('is_featured', true)->with('media')->get();
+            return Product::where('is_featured', true)->with('images')->get();
         });
     }
 

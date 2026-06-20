@@ -15,21 +15,30 @@ class CartController extends Controller
     {
     }
 
+    /**
+     * مشاهده سبد خریدی
+     */
     public function show(Request $request)
     {
-        $cart = $this->service->getOrCreateCart($request);
+        $cart = $this->service->getOrCreateCart($request->user());
         $cart->load('items.product');
         return new CartResource($cart);
     }
 
+    /**
+     * اضافه کردن محصول به سبد
+     */
     public function addItem(CartItemRequest $request)
     {
-        $cart = $this->service->getOrCreateCart($request);
+        $cart = $this->service->getOrCreateCart($request->user());
         $this->service->addItem($cart, $request->product_id, $request->quantity);
         $cart->load('items.product');
         return new CartResource($cart);
     }
 
+    /**
+     * تغییر تعداد محصول
+     */
     public function updateItem(CartItemRequest $request, CartItem $item)
     {
         $this->service->updateItem($item, $request->quantity);
@@ -37,6 +46,9 @@ class CartController extends Controller
         return new CartResource($item->cart);
     }
 
+    /**
+     * حذف محصول از سبد
+     */
     public function removeItem(Request $request, CartItem $item)
     {
         $cart = $item->cart;
@@ -45,11 +57,19 @@ class CartController extends Controller
         return new CartResource($cart);
     }
 
+    /**
+     * پاک کردن کل سبد
+     */
     public function clear(Request $request)
     {
-        $cart = $this->service->getOrCreateCart($request);
+        $cart = $this->service->getOrCreateCart($request->user());
         $this->service->clearCart($cart);
         $cart->load('items.product');
         return new CartResource($cart);
+
+
+        // $this->service->clearCart($cart);
+        // $cart->load('items.product');
+        // return new CartResource($cart);
     }
 }

@@ -11,12 +11,15 @@ class Order extends Model
     protected $fillable = [
         'user_id',
         'address_id',
+        'shipping_address',
+        'payment_method',
         'tracking_code',
         'total_amount',
         'shipping_amount',
         'discount_amount',
         'status',
         'payment_status',
+        'notes',
     ];
 
     protected $casts = [

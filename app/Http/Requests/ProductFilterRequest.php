@@ -12,6 +12,7 @@ class ProductFilterRequest extends FormRequest
     }
 
     public function rules(): array
+    
     {
         return [
             'q' => 'nullable|string|max:255',
